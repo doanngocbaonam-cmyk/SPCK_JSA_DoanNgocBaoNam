@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xác nhận đơn demo | SportZone</title><link rel="stylesheet" href="css/style.css"></head>
+<body><a class="skip-link" href="#main">Đến nội dung</a>
+<nav class="navbar" aria-label="Điều hướng chính">
+      <a class="logo" href="index.html" aria-label="SportZone - Trang chủ">SPORT<span>ZONE</span></a>
+
+      <div class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="cart.html">Giỏ hàng <span class="cart-badge" data-cart-count>0</span></a>
+        <a href="introduce.html">Giới thiệu</a>
+        <a href="sale.html">Giảm giá</a>
+        <a href="orders.html">Đơn của tôi</a>
+
+        <!-- Khu vực tài khoản -->
+        <div class="account-area" id="accountArea">
+          <button class="account-btn" id="accountBtn" type="button">
+            <span class="user-icon">👤</span>
+            <span id="accountLabel">Tài khoản</span>
+          </button>
+
+          <div class="account-dropdown" id="accountDropdown">
+            <div class="account-info">
+              <div class="dropdown-avatar" id="dropdownAvatar">N</div>
+
+              <div>
+                <strong id="dropdownName">Tài khoản</strong>
+                <p id="dropdownEmail"></p>
+              </div>
+            </div>
+
+            <hr />
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+<main id="main"><header class="page-heading"><div class="container"><span class="eyebrow">SPORTZONE / XÁC NHẬN ĐƠN DEMO</span><h1>Xác nhận đơn demo</h1></div></header><section class="container section-space"><p class="notice">Bài thực hành, chỉ dùng thông tin giả. Đơn lưu trên trình duyệt, chưa gửi cửa hàng hoặc cổng thanh toán.</p><div class="checkout-layout">
+<form id="checkout-form" class="checkout-panel"><h2>Thông tin người nhận</h2>
+<label for="customer-name">Họ tên</label><input id="customer-name" type="text" minlength="2" maxlength="60" autocomplete="name" required>
+<label for="customer-email">Email nhận đơn</label><input id="customer-email" type="email" maxlength="120" autocomplete="email" required>
+<label for="customer-phone">Điện thoại</label><input id="customer-phone" type="tel" autocomplete="tel" required>
+<label for="customer-address">Địa chỉ demo</label><input id="customer-address" type="text" minlength="10" maxlength="200" autocomplete="street-address" required>
+<div class="detail-actions"><button id="place-order" class="button" type="submit" disabled>Lưu đơn demo</button><a id="checkout-login" class="button secondary" href="login.html?next=checkout.html" hidden>Đăng nhập</a></div><p id="checkout-message" class="notice error" role="status" aria-live="polite"></p></form>
+<aside class="checkout-panel"><h2>Giỏ hàng của bạn</h2><div id="checkout-items"></div><p class="summary-line">Phí giao: <strong id="checkout-shipping">—</strong></p><p class="summary-line">Tổng: <strong id="checkout-total">—</strong></p><p class="muted">Phí giao $5, miễn khi tạm tính từ $100.</p><button id="retry-checkout" class="button secondary" type="button">Kiểm tra lại giỏ</button><p><a href="cart.html">← Chỉnh giỏ hàng</a></p></aside>
+</div></section></main>
+<footer><div class="container footer-inner"><div><strong>SPORT<span>ZONE</span></strong><p>Dụng cụ cho mỗi ngày vận động.</p></div><p>Website học tập · Dữ liệu mẫu từ <a href="https://dummyjson.com/docs/products" target="_blank" rel="noopener">DummyJSON</a> · Giá USD</p></div><div class="container footer-extra"><a href="review.html">Đánh giá nguồn</a> · <a href="orders.html">Đơn demo</a></div></footer>
+<script src="scripts/storage.js" defer></script>
+<script src="scripts/config.js" defer></script>
+<script src="scripts/api.js" defer></script>
+<script src="scripts/ui.js" defer></script>
+<script src="scripts/cart-store.js" defer></script>
+<script src="scripts/account.js" defer></script>
+<script src="scripts/checkout.js" defer></script>
+</body></html>

@@ -6,11 +6,7 @@ const accountLabel = document.getElementById("accountLabel");
 
 const logoutBtn = document.getElementById("logoutBtn");
 
-let currentUser = null;
-try {
-    const value = JSON.parse(localStorage.getItem("currentUser") || "null");
-    if (value && typeof value.username === "string" && typeof value.email === "string") currentUser = value;
-} catch { /* Dữ liệu hỏng: hiển thị như khách, không làm crash trang sản phẩm. */ }
+const currentUser = getCurrentUser();
 if (!accountBtn || !accountDropdown || !accountLabel || !logoutBtn) return;
 accountBtn.setAttribute("aria-expanded", "false");
 accountBtn.setAttribute("aria-controls", "accountDropdown");

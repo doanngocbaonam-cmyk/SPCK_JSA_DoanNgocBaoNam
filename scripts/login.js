@@ -1,34 +1,17 @@
-
-// if already logged in, redirect to home page
-if (localStorage.getItem("currentUser")) {
-  location.href = "./index.html";
-}
-
-let form = document.querySelector("form");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  if (!localStorage.getItem("users")) {
-    alert("No user found");
-  } else {
-    let users = JSON.parse(localStorage.getItem("users"));
-
-    let email = document.getElementById("email");
-    let password = document.getElementById("password");
-    
-
-    let existingUser = users.find(
-      (index) =>
-        index.email === email.value.trim() &&
-        index.password === password.value.trim()
-    );
-
-    if (existingUser) {
-      localStorage.setItem("currentUser", JSON.stringify(existingUser));
-
-      location.href = "./index.html";
-    } else {
-      alert("Email or password is incorrect");
-    }
-  } 
+"use strict";
+const loginForm = document.querySelector('form');
+loginForm.addEventListener('submit', event => {
+  event.preventDefault(); const feedback = document.getElementById('auth-message');
+  try {
+    if (!loginForm.reportValidity()) return;
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+    if (!validEmail(email)) throw new Error('Email chưa hợp lệ.');
+    // Mật khẩu giữ đúng chuỗi đã đăng ký, không trim khi đăng nhập.
+    const user = getDemoUsers().find(user => user.email.trim().toLowerCase() === email && user.password === password);
+    if (!user) throw new Error('Email hoặc mật khẩu không đúng.');
+    writeStoredJSON('currentUser', {username:user.username,email:user.email.trim().toLowerCase()});
+    const next = new URLSearchParams(location.search).get('next');
+    location.href = next === 'checkout.html' ? next : 'index.html';
+  } catch (error) { feedback.textContent = error.message; }
 });

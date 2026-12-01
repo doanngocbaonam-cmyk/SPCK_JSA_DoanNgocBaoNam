@@ -3,10 +3,13 @@
 // Phần nối tối thiểu cho nút Thêm vào giỏ trên trang chi tiết, chưa có thanh toán thật.
 const cartContent = document.querySelector("#cart-content");
 let cartProducts = [];
+let cartLoadNumber = 0;
 
 function renderCart() {
   const cart = readCart();
   cartContent.replaceChildren();
+  const checkoutLink = document.getElementById("checkout-link");
+  checkoutLink.hidden = true;
   if (!cart.length) {
     const empty = document.createElement("p");
     empty.className = "notice";
@@ -51,17 +54,25 @@ function renderCart() {
   notice.id = "cart-notice";
   notice.className = "notice";
   notice.setAttribute("role", "status");
-  notice.textContent = needsUpdate ? "Có sản phẩm không còn đủ số lượng. Hãy cập nhật hoặc xóa trước khi tiếp tục." : "Giỏ hàng demo, chưa bao gồm vận chuyển và chưa có thanh toán thực tế.";
+  notice.textContent = needsUpdate ? "Có sản phẩm không còn đủ số lượng. Hãy cập nhật hoặc xóa trước khi tiếp tục." : "Phí giao demo $5; miễn khi tiền sản phẩm từ $100. Chưa có thanh toán thực tế.";
   const summary = document.createElement("p");
   summary.className = "cart-total";
-  summary.textContent = `Tạm tính: ${formatMoney(total)}`;
+  const totals = calculateCartTotals(cart.map(item => ({...item, product:cartProducts.find(product=>product.id===item.id) || {priceCents:0}})));
+  summary.textContent = `Tạm tính: ${formatMoney(total)} · Phí giao: ${formatMoney(totals.shipping)} · Tổng: ${formatMoney(totals.total)}`;
+  checkoutLink.hidden = needsUpdate;
   cartContent.append(notice, summary);
 }
 
 async function loadCart() {
+  const current = ++cartLoadNumber;
   cartContent.textContent = "Đang tải giỏ hàng...";
-  try { cartProducts = await fetchProducts(); renderCart(); }
+  document.getElementById("checkout-link").hidden = true;
+  try {
+    const data = readCart().length ? await fetchProducts() : [];
+    if (current !== cartLoadNumber) return;
+    cartProducts = data; renderCart();
+  }
   catch (error) { showPageError(cartContent, error, loadCart); }
 }
-window.addEventListener("storage", renderCart);
+window.addEventListener("storage", event => { if (event.key === API_CONFIG.CART_KEY) loadCart(); });
 loadCart();

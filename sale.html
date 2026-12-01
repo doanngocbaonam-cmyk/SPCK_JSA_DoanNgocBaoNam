@@ -10,6 +10,7 @@
         <a href="cart.html">Giỏ hàng <span class="cart-badge" data-cart-count>0</span></a>
         <a href="introduce.html">Giới thiệu</a>
         <a href="sale.html">Giảm giá</a>
+        <a href="orders.html">Đơn của tôi</a>
 
         <!-- Khu vực tài khoản -->
         <div class="account-area" id="accountArea">
@@ -38,8 +39,9 @@
       </div>
     </nav>
 <main id="main"><header class="page-heading"><div class="container"><span class="eyebrow">SPORTZONE / DANH MỤC</span><h1>Khám phá ưu đãi mẫu</h1><p>Các sản phẩm có chỉ số discountPercentage từ 10% trong dữ liệu nguồn. Giá bên dưới giữ nguyên theo API, không giảm thêm lần nữa.</p></div></header><section class="container section-space"><div class="catalog-toolbar"><div class="search-field"><label for="product-search">Tìm tên sản phẩm</label><input id="product-search" type="search" maxlength="100" placeholder="Ví dụ: Basketball, Tennis..." disabled></div><div><label for="product-sort">Sắp xếp</label><select id="product-sort" disabled><option value="default">Mặc định</option><option value="low">Giá thấp đến cao</option><option value="high">Giá cao đến thấp</option></select></div></div><p id="product-status" class="muted" role="status" aria-live="polite">Đang chuẩn bị dữ liệu...</p><button id="product-retry" type="button" class="button secondary" hidden>Thử lại</button><div id="product-list" class="products" aria-busy="true"></div><noscript><p class="notice">Hãy bật JavaScript để xem sản phẩm.</p></noscript><p class="source-note">Dữ liệu mẫu từ DummyJSON. Giá tham khảo bằng USD, không phải giá/tồn kho cửa hàng thật.</p></section></main>
-<footer><div class="container footer-inner"><div><strong>SPORT<span>ZONE</span></strong><p>Dụng cụ cho mỗi ngày vận động.</p></div><p>Website học tập · Dữ liệu mẫu từ <a href="https://dummyjson.com/docs/products" target="_blank" rel="noopener">DummyJSON</a> · Giá USD</p></div></footer>
+<footer><div class="container footer-inner"><div><strong>SPORT<span>ZONE</span></strong><p>Dụng cụ cho mỗi ngày vận động.</p></div><p>Website học tập · Dữ liệu mẫu từ <a href="https://dummyjson.com/docs/products" target="_blank" rel="noopener">DummyJSON</a> · Giá USD</p></div><div class="container footer-extra"><a href="review.html">Đánh giá nguồn</a> · <a href="orders.html">Đơn demo</a></div></footer>
 <!-- Đúng thứ tự: cấu hình -> fetch -> UI/giỏ dùng chung -> script trang. -->
+<script src="scripts/storage.js" defer></script>
 <script src="scripts/config.js" defer></script>
 <script src="scripts/api.js" defer></script>
 <script src="scripts/ui.js" defer></script>
