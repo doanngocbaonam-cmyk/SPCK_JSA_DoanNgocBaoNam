@@ -1,74 +1,102 @@
-﻿THẦY NOTE LẠI MỘT SỐ CHỖ TRONG BÀI SPORTZONE
+﻿THẦY NOTE LẠI CHO EM
 
-Thầy đã chỉnh lại giao diện và nối API cho trang danh sách, trang chi tiết. Em mở bài bằng Live Server rồi chạy thử từ trang chủ qua sản phẩm, xem chi tiết và thêm vào giỏ nhé.
+Thầy đã xem qua SportZone. Trang chủ, danh sách và chi tiết đã dùng cùng
+nguồn DummyJSON, nên thầy giữ phần đó và chỉnh thêm những chỗ còn thiếu
+để đi được từ chọn sản phẩm đến lưu một đơn demo.
+Code vẫn ở mức cơ bản: hàm JavaScript, DOM, fetch và localStorage.
 
-API đang dùng là DummyJSON, danh mục sports-accessories, không cần key. Danh mục này có dụng cụ và phụ kiện thể thao nên thầy đã đổi các sản phẩm giày, áo viết sẵn trước đó. Giá đang để USD theo dữ liệu API. Đây là dữ liệu mẫu để thực hành.
+NHỮNG CHỖ THẦY ĐÃ XEM VÀ CHỈNH
 
-Những chỗ thầy đã sửa
+scripts/api.js
+- Giữ danh mục sports-accessories, GET công khai không cần đăng ký key.
+- Kiểm tra cấu trúc sản phẩm, danh mục và ID chi tiết trả về.
+- Giá vẫn là USD, dùng số nguyên cents khi tính tổng.
 
-- index.html: chỉnh banner, menu và các thẻ sản phẩm. Sản phẩm nổi bật được lấy từ API. Phần nhận xét khách hàng vẫn là nội dung minh họa.
+scripts/detail.js và detail.html
+- Giữ ảnh, gallery, mô tả, giá, thông tin và đánh giá từ API.
+- Thêm sản phẩm liên quan bằng fetchProducts(), bỏ ID đang xem, tối đa bốn card.
+- Phần liên quan lỗi có nút thử lại riêng, không làm mất chi tiết đã hiện.
+- Giữ kiểm tra số lượng nguyên dương, tổng đã có trong giỏ không vượt stock.
 
-- products.html: tạo trang danh sách riêng, có tìm tên và sắp xếp giá. Trước đó em dùng detail.html làm danh sách nên hơi khó phân biệt.
+scripts/cart-store.js, scripts/cart.js và cart.html
+- Giỏ chỉ lưu ID và quantity trong sportzone-cart.
+- Tên/ảnh/giá/stock đọc lại từ API, không tin giá được ghi trong storage.
+- Tăng/giảm số lượng, xóa, hiện giỏ trống và chặn tiếp tục khi thiếu sản phẩm/stock.
+- Thêm nút sang bước xác nhận khi giỏ hợp lệ.
+- Phí giao demo $5, miễn khi tạm tính từ $100; dùng chung hàm tính ở giỏ/checkout.
 
-- detail.html: chuyển thành trang chi tiết dùng chung. Bấm sản phẩm nào thì URL nhận ID của sản phẩm đó, rồi gọi API lấy ảnh, tên, mô tả, giá và các thông tin liên quan. Có tăng giảm số lượng, thêm giỏ và báo lỗi khi ID không đúng.
+scripts/storage.js
+- Gom vài hàm nhỏ để đọc JSON an toàn, ghi dữ liệu có thông báo lỗi,
+  đọc tài khoản đang đăng nhập và kiểm tra email.
+- Giữ users/currentUser, không tạo key tài khoản mới.
 
-- detail0.html đến detail4.html: thầy đã bỏ vì không cần mỗi sản phẩm một file nữa. Sau này thêm sản phẩm cũng dùng detail.html?id=... như hiện tại.
+scripts/register.js và register.html
+- Họ tên sau trim từ 2 đến 60 ký tự, email đúng dạng và không trùng hoa/thường.
+- Giữ quy tắc mật khẩu em đã có: 8–72 ký tự, chữ hoa, chữ thường và số.
+- Kiểm tra mật khẩu xác nhận, báo ngay trong form, không dùng alert liên tục.
 
-- sale.html: lấy cùng nguồn API với danh sách, lọc theo thông tin ưu đãi của nguồn. Giá vẫn hiển thị theo API, chưa tự tính giảm thêm.
+scripts/login.js và login.html
+- Chuẩn hóa email, kiểm tra email/mật khẩu với danh sách tài khoản đã lưu.
+- Không trim mật khẩu lúc đăng nhập vì phải so đúng chuỗi đã đăng ký.
+- Phiên currentUser chỉ giữ username/email, không chứa mật khẩu.
+- Đăng nhập từ checkout xong quay lại checkout; bình thường về trang chủ.
 
-- cart.html: đã có sản phẩm thực sự từ giỏ lưu trong localStorage. Em đổi số lượng hoặc xóa thì tạm tính và số trên biểu tượng giỏ sẽ cập nhật. Chưa có bước nhập thông tin nhận hàng và thanh toán.
+scripts/account.js
+- Dùng cách đọc phiên chung, giữ menu tài khoản và nút đăng xuất của em.
+- Đăng xuất lỗi lưu trữ có thông báo, tên/email vẫn đưa lên bằng textContent.
 
-- css/style.css: chỉnh lại card, ảnh và khoảng cách. Trang chi tiết chia hai cột trên máy tính, xuống một cột trên điện thoại. Form đăng nhập/đăng ký vẫn giữ khung gọn trong style1.css.
+checkout.html và scripts/checkout.js
+- Thêm form họ tên, email, điện thoại, địa chỉ; chỉ dùng thông tin giả khi thử.
+- Kiểm tra đăng nhập, giỏ trống, email, tên toàn dấu cách, số điện thoại và địa chỉ.
+- Trước khi lưu đơn, gọi lại API để kiểm tra giá/stock và tính lại tổng tiền.
+- Form sai/API lỗi không xóa giỏ. Ghi đơn thành công mới xóa giỏ.
+- Có chặn bấm xác nhận liên tiếp, nút kiểm tra lại giỏ khi dữ liệu tải lỗi.
 
-- scripts/account.js: giữ cách em làm menu tài khoản, thêm xử lý khi dữ liệu lưu bị lỗi và đóng menu bằng phím Escape.
+orders.html và scripts/orders.js
+- Hiện các đơn demo của email đang đăng nhập trên trình duyệt này.
+- Đơn giữ tên/giá/số lượng tại thời điểm xác nhận để xem lại.
 
-- login.html, register.html: sửa label, thêm autocomplete, bỏ dấu ``` đang hiện ra ở trang đăng ký. Thầy cũng bỏ Ghi nhớ/Quên mật khẩu vì hai mục đó chưa có chức năng.
+review.html và scripts/reviews.js
+- Trang trước chỉ là bản nháp comment. Thầy chỉnh thành trang hiển thị
+  các đánh giá mẫu từ API, có link trở lại sản phẩm và xử lý tải lỗi.
+- Ghi rõ đây là đánh giá nguồn, không phải đánh giá khách hàng thật của cửa hàng.
 
-- introduce.html: sửa lại phần giới thiệu cho khớp với danh mục sản phẩm đang dùng.
+css/style.css và css/style1.css
+- Bổ sung style form checkout, thông báo và thẻ đơn hàng.
+- Giữ nhận diện xanh/navy, form tài khoản có chiều rộng gọn và bố cục mobile.
 
-Các file JS em nên đọc theo thứ tự
+README đã được bỏ theo yêu cầu. Em đọc HUONG_DAN_BAT_DAU.md và note này
+để theo dõi cách các phần đang nối với nhau.
 
-1. scripts/config.js
-   Chứa địa chỉ API, danh mục, đơn vị tiền và tên key lưu giỏ. Cần đổi cấu hình thì sửa ở đây trước.
+EM ĐỌC THEO LUỒNG NÀY
 
-2. scripts/api.js
-   Có hàm lấy danh sách và lấy một sản phẩm theo ID. Em chú ý: danh sách nằm trong data.products, còn chi tiết trả thẳng một object sản phẩm.
+config -> api -> ui -> products/home -> detail -> cart-store -> cart
+-> storage/login/register -> checkout -> orders.
 
-3. scripts/ui.js
-   Các hàm dùng lại để tạo card, định dạng giá, hiện ảnh và thông báo lỗi.
+Chỉ ra card lấy ID ở đâu, API chi tiết gọi endpoint nào, giỏ lưu dữ liệu gì
+và khi nào mới được xóa giỏ. Không cần nhớ tất cả code ngay một lần.
 
-4. scripts/products.js
-   Lấy danh sách rồi render, tìm kiếm và sắp xếp. File này dùng cho cả trang sản phẩm và trang ưu đãi.
+BUỔI TIẾP THEO — TỰ CHẠY VÀ GIẢI THÍCH MỘT ĐƠN DEMO
 
-5. scripts/detail.js
-   Đọc ID trên URL, gọi API và đưa dữ liệu lên trang chi tiết. Em đọc kỹ phần này vì đây là mẫu để làm các trang có dữ liệu thay đổi theo ID.
+1. Đăng ký bằng email demo rồi thử email trùng khác hoa/thường.
+2. Đăng nhập sai mật khẩu, sửa đúng và quan sát menu tài khoản.
+3. Tìm sản phẩm, sắp xếp, mở chi tiết, kiểm tra ID và sản phẩm liên quan.
+4. Thử số lượng trống, 0, âm, lẻ và vượt stock; sau đó thêm hợp lệ.
+5. Mở giỏ, đổi/xóa sản phẩm và giải thích cách tính tiền theo cents.
+6. Checkout: thử tên toàn khoảng trắng, sai điện thoại, địa chỉ quá ngắn.
+   Những trường hợp đó phải giữ giỏ để sửa tiếp.
+7. Xác nhận hợp lệ, mở Đơn của tôi, refresh và kiểm tra dữ liệu còn đúng.
+8. Đăng xuất hoặc dùng tài khoản khác để thử trạng thái chưa có đơn.
 
-6. scripts/cart-store.js và scripts/cart.js
-   Một file đọc/ghi giỏ vào localStorage, một file hiển thị giỏ. Giỏ chỉ lưu ID và số lượng; tên, ảnh và giá được lấy lại từ API.
+Output: em đi hết danh sách -> chi tiết -> giỏ -> xác nhận -> lịch sử,
+giải thích được response.ok, URLSearchParams, find/filter/reduce,
+JSON.parse/JSON.stringify và vì sao không lấy giá từ HTML để tính đơn.
 
-7. scripts/home.js
-   Lấy một vài sản phẩm từ cùng API để hiện ở trang chủ.
+LƯU Ý
 
-Trong code thầy có comment từng bước. Nếu cần xem kỹ hơn thì đọc thêm HUONG_DAN_BAT_DAU.md. File images/product-placeholder.svg là ảnh thay thế khi ảnh sản phẩm bị thiếu hoặc không tải được.
-
-Phần em làm tiếp
-
-[ ] Chạy thử một lượt: trang chủ -> danh sách -> chi tiết -> chọn số lượng -> giỏ. Thử cả tăng, giảm, xóa và tải lại trang xem giỏ còn không.
-
-[ ] Tự chỉ ra được đoạn nào gọi API, đoạn nào nhận dữ liệu và đoạn nào render lên HTML. Không chỉ chạy được mà cần hiểu để trình bày lại.
-
-[ ] Thêm sản phẩm liên quan ở cuối trang chi tiết. Dùng lại API và hàm tạo card, nhớ bỏ sản phẩm đang xem khỏi danh sách liên quan.
-
-[ ] Rà lại scripts/login.js và scripts/register.js. Email nên trim và chuyển về chữ thường trước khi kiểm tra trùng. Đọc localStorage cần có try/catch và kiểm tra dữ liệu có đúng dạng mảng không.
-
-[ ] Đăng ký đang giữ nguyên mật khẩu nhưng đăng nhập lại trim mật khẩu, em cần thống nhất hai chỗ này. Khi lưu currentUser chỉ giữ thông tin cần hiển thị, không chép cả mật khẩu vào đó. Tài khoản hiện chỉ là bài thực hành trên trình duyệt, đừng dùng mật khẩu thật.
-
-[ ] Làm bước đặt hàng: họ tên, điện thoại, email, địa chỉ. Kiểm tra các trường trước khi xác nhận. Giỏ trống thì không cho đặt; nhập sai thì giữ lại thông tin để người dùng sửa, chưa được xóa giỏ.
-
-[ ] Nếu thêm phí vận chuyển thì tính cho thống nhất. Hiện giỏ mới hiển thị tạm tính tiền sản phẩm.
-
-[ ] review.html đang bị comment toàn bộ. Em xem có cần làm trang này không; không dùng thì bỏ để thư mục đỡ rối.
-
-[ ] Mở thử trên điện thoại hoặc bật chế độ mobile trong F12. Kiểm tra menu, ảnh, form và nút bấm, đồng thời xem Console có báo lỗi không.
-
-Thầy đã kiểm tra API danh sách/chi tiết và thử các luồng tìm kiếm, sắp xếp, thêm giỏ, đổi số lượng, xóa và xử lý ID sai bằng công cụ mô phỏng. Các kiểm tra đó đã chạy qua, nhưng em vẫn cần tự xem giao diện trên trình duyệt và thử lại form tài khoản trước khi nộp.
+- Đây là frontend demo trên trình duyệt, chưa có backend/thanh toán/giao hàng thật.
+- users vẫn lưu mật khẩu dạng rõ cho bài học; chỉ dùng mật khẩu giả.
+- sportzone-orders là đơn local. Đổi trình duyệt/tên miền sẽ có dữ liệu khác.
+- Phí giao $5 và mốc $100 là quy tắc bài demo, không phải phí do DummyJSON trả về.
+- Stock API là dữ liệu mẫu; có backend thì server phải kiểm tra lại giá/stock/quyền.
+- Tự mở trên máy tính/điện thoại và xem Console khi thực hành.

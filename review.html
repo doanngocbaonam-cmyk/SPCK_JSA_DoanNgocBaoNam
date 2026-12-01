@@ -1,31 +1,51 @@
-<!-- <!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Review - SportZone</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<nav class="navbar">
-  <div class="logo">SPORT<span>ZONE</span></div>
-  <div class="menu">
-    <a href="index.html">Trang chủ</a>
-    <a href="detail.html">Chi tiết</a>
-    <a href="cart.html">Giỏ hàng</a>
-    <a href="introduce.html">Giới thiệu</a>
-    <a href="review.html">Đánh giá</a>
-    <a href="sale.html">Giảm giá</a>
-  </div>
-</nav>
-<section class="container page">
-<h1>Đánh giá khách hàng</h1>
-<div class="reviews">
-<div class="review"><h3>Nguyễn Minh</h3><p class="stars">★★★★★</p><p>Sản phẩm đẹp, chất lượng tốt.</p></div>
-<div class="review"><h3>Trần Nam</h3><p class="stars">★★★★★</p><p>Giá hợp lý và giao hàng nhanh.</p></div>
-<div class="review"><h3>Lê Anh</h3><p class="stars">★★★★☆</p><p>Mình khá hài lòng với sản phẩm.</p></div>
-</div>
-</section>
-<footer>© 2026 SportZone - Website bán đồ thể thao</footer>
-</body>
-</html> -->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đánh giá từ nguồn | SportZone</title><link rel="stylesheet" href="css/style.css"></head>
+<body><a class="skip-link" href="#main">Đến nội dung</a>
+<nav class="navbar" aria-label="Điều hướng chính">
+      <a class="logo" href="index.html" aria-label="SportZone - Trang chủ">SPORT<span>ZONE</span></a>
+
+      <div class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="cart.html">Giỏ hàng <span class="cart-badge" data-cart-count>0</span></a>
+        <a href="introduce.html">Giới thiệu</a>
+        <a href="sale.html">Giảm giá</a>
+        <a href="orders.html">Đơn của tôi</a>
+
+        <!-- Khu vực tài khoản -->
+        <div class="account-area" id="accountArea">
+          <button class="account-btn" id="accountBtn" type="button">
+            <span class="user-icon">👤</span>
+            <span id="accountLabel">Tài khoản</span>
+          </button>
+
+          <div class="account-dropdown" id="accountDropdown">
+            <div class="account-info">
+              <div class="dropdown-avatar" id="dropdownAvatar">N</div>
+
+              <div>
+                <strong id="dropdownName">Tài khoản</strong>
+                <p id="dropdownEmail"></p>
+              </div>
+            </div>
+
+            <hr />
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+<main id="main"><header class="page-heading"><div class="container"><span class="eyebrow">SPORTZONE / ĐÁNH GIÁ TỪ NGUỒN</span><h1>Đánh giá từ nguồn</h1></div></header><section class="container section-space"><p class="notice">Các nhận xét dưới đây là dữ liệu mẫu do DummyJSON cung cấp, không phải đánh giá khách hàng thực tế của SportZone.</p><div id="reviews-content" aria-live="polite"></div></section></main>
+<footer><div class="container footer-inner"><div><strong>SPORT<span>ZONE</span></strong><p>Dụng cụ cho mỗi ngày vận động.</p></div><p>Website học tập · Dữ liệu mẫu từ <a href="https://dummyjson.com/docs/products" target="_blank" rel="noopener">DummyJSON</a> · Giá USD</p></div><div class="container footer-extra"><a href="review.html">Đánh giá nguồn</a> · <a href="orders.html">Đơn demo</a></div></footer>
+<script src="scripts/storage.js" defer></script>
+<script src="scripts/config.js" defer></script>
+<script src="scripts/api.js" defer></script>
+<script src="scripts/ui.js" defer></script>
+<script src="scripts/cart-store.js" defer></script>
+<script src="scripts/account.js" defer></script>
+<script src="scripts/reviews.js" defer></script>
+</body></html>

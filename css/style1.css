@@ -191,3 +191,5 @@
 }
 
 .auth-demo-note { font-size:12px; line-height:1.5; color:#536779; margin-bottom:16px; }
+.auth-message { color:#a82828; font-size:14px; line-height:1.7; margin-top:16px; }
+.auth-message.success { color:#17653a; }

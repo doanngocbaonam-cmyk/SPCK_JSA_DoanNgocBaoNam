@@ -8,4 +8,8 @@ const API_CONFIG = {
   CURRENCY: "USD", // Giá nguồn là số liệu demo, không tự gắn ký hiệu VND.
   CART_KEY: "sportzone-cart",
   PLACEHOLDER: "images/product-placeholder.svg",
+  // Quy tắc bài demo, dùng chung giỏ và checkout. Các số tiền đều là cents USD.
+  SHIPPING_CENTS: 500,
+  FREE_SHIPPING_CENTS: 10000,
+  ORDERS_KEY: "sportzone-orders",
 };

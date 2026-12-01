@@ -123,3 +123,18 @@ footer a { color:#71d1f2; }
 @media(max-width:750px) { .hero-copy { padding-block:46px; } .products,.featured-products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } .detail-layout,.about { grid-template-columns:1fr; gap:25px; } .reviews { grid-template-columns:1fr; } .detail-image { height:320px; } .detail-image-box { padding:20px; } .cart-item { grid-template-columns:80px minmax(0,1fr); gap:16px; } .cart-line-total { grid-column:2; } .menu { gap:14px; } .cart-controls { flex-wrap:wrap; gap:8px; } .about { padding:20px; } }
 @media(max-width:420px) { .products,.featured-products { grid-template-columns:1fr; } .card-image img { height:230px; } .product-specs > div { grid-template-columns:1fr; gap:4px; } .catalog-toolbar { padding:16px; } .detail-actions .button { width:100%; } }
 @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+/* Bước đặt đơn demo: dùng lại font/màu hiện có, form đơn giản. */
+[hidden] { display:none !important; }
+.checkout-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:26px; align-items:start; }
+.checkout-panel,.order-card { padding:24px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+.checkout-panel h2,.order-card h2 { font-size:22px; margin-bottom:18px; }
+.checkout-panel label { display:block; margin-top:16px; margin-bottom:7px; font-weight:600; }
+.checkout-panel input { width:100%; }
+.checkout-panel .detail-actions { margin-top:24px; }
+.checkout-panel p { margin-block:14px; overflow-wrap:anywhere; }
+.order-card { margin-bottom:22px; }
+.order-card p { margin-block:12px; overflow-wrap:anywhere; }
+.summary-line { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding-top:15px; }
+.cart-total { font-size:20px; line-height:1.7; }
+.footer-extra { font-size:12px; margin-top:16px; }
+@media(max-width:750px) { .checkout-layout { grid-template-columns:1fr; } .checkout-panel { padding:20px; } }

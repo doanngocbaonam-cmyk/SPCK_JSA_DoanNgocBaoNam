@@ -42,7 +42,8 @@ function renderProductDetail(product) {
   view.querySelectorAll("[data-step]").forEach(button => {
     button.disabled = !product.stock;
     button.addEventListener("click", () => {
-      const current = Math.trunc(Number(quantity.value)) || 1;
+      const value = Number(quantity.value);
+      const current = Number.isInteger(value) && value >= 1 ? value : 1;
       quantity.value = Math.min(Math.max(1, current + Number(button.dataset.step)), Math.min(product.stock, 999));
     });
   });
@@ -72,6 +73,19 @@ function renderProductDetail(product) {
   detailContainer.replaceChildren(view);
   document.title = `${product.title} | SportZone`;
   document.querySelector("#breadcrumb-title").textContent = product.title;
+  loadRelatedProducts(product.id);
+}
+
+// Một khu vực tải riêng: liên quan lỗi không làm mất thông tin chi tiết.
+async function loadRelatedProducts(id) {
+  const box = document.getElementById("related-products");
+  box.textContent = "Đang tải sản phẩm liên quan...";
+  try {
+    const products = await fetchProducts();
+    const related = products.filter(product => product.id !== id).slice(0, 4);
+    box.replaceChildren(...related.map(createProductCard));
+    if (!related.length) box.textContent = "Chưa có sản phẩm liên quan.";
+  } catch (error) { showPageError(box, error, () => loadRelatedProducts(id)); }
 }
 
 async function loadProductDetail() {
@@ -86,4 +100,3 @@ async function loadProductDetail() {
 }
 
 loadProductDetail();
-// TODO HS: Bổ sung sản phẩm liên quan bằng fetchProducts(), bỏ ID đang xem.
